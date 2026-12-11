@@ -358,11 +358,12 @@ class RainViewerRadarCoordinator(DataUpdateCoordinator[bytes | None]):
                 text_h = bbox[3] - bbox[1]
                 pad_x = 12
                 pad_y = 7
-                margin = 14
-                box_x0 = margin
-                box_y0 = margin
-                box_y1 = box_y0 + text_h + pad_y * 2
-                box_x1 = box_x0 + text_w + pad_x * 2
+                badge_w = text_w + pad_x * 2
+                badge_h = text_h + pad_y * 2
+                box_x0 = (composite.width - badge_w) // 2
+                box_y0 = int(composite.height * 0.23)
+                box_x1 = box_x0 + badge_w
+                box_y1 = box_y0 + badge_h
                 badge_draw.rounded_rectangle(
                     (box_x0, box_y0, box_x1, box_y1),
                     radius=8,
