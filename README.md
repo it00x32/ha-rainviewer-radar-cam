@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/rainviewer_radar_cam/brand/logo.png" alt="RainViewer Radar Camera Logo" width="160" />
+</p>
+
 # RainViewer Radar Camera for Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
