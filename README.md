@@ -14,7 +14,7 @@ A custom Home Assistant integration that provides an animated `camera.*` entity 
 
 ## Features / Funktionen
 
-- **Animierte `camera.*`-Entität**: Erzeugt periodisch ein animiertes GIF aus den letzten 10 RainViewer-`past`-Radarframes (Universal-Blue-Farbschema) inklusive 1200 ms Pause am Ende der Schleife.
+- **Animierte `camera.*`- & `image.*`-Entität**: Erzeugt periodisch ein animiertes GIF aus den letzten 10 RainViewer-`past`-Radarframes (Universal-Blue-Farbschema) inklusive 1200 ms Pause am Ende der Schleife und stellt es sowohl als `camera.*`- als auch als native `image.*`-Entität (`* GIF`) bereit.
 - **Wählbare Hintergrundkarte**: Unterstützung für **Satellit** (Esri World Imagery), **OpenStreetMap** (OSM) und **Topografische Karte** (Esri World Topo) mit lokalem PNG-Caching in `.storage/rainviewer_radar_cam`.
 - **Konfigurierbare Koordinaten & Marker**: Zentrum-Koordinaten, Zoomstufe (4–7), optionaler roter Home-Marker mit weißem Rand an eigenen Marker-Koordinaten sowie Scan-Intervall (2–30 Minuten) vollständig über die Home-Assistant-UI (Config Flow & Options Flow) konfigurierbar.
 
