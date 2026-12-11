@@ -1,0 +1,11 @@
+{
+  "domain": "rainviewer_radar_cam",
+  "name": "RainViewer Radar Camera",
+  "codeowners": ["@it00x32"],
+  "config_flow": true,
+  "documentation": "https://github.com/it00x32/ha-rainviewer-radar-cam",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/it00x32/ha-rainviewer-radar-cam/issues",
+  "requirements": ["pillow>=10.0.0"],
+  "version": "1.0.0"
+}

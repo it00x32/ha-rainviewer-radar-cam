@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RainViewer Radar Camera",
+        "description": "Configure the radar map center, marker position, map style, and update interval.",
+        "data": {
+          "name": "Name",
+          "use_ha_location": "Use Home Assistant Home Location",
+          "center_lat": "Center Latitude",
+          "center_lon": "Center Longitude",
+          "marker_lat": "Marker Latitude",
+          "marker_lon": "Marker Longitude",
+          "zoom": "Zoom Level (4–7)",
+          "map_style": "Map Style",
+          "show_marker": "Show Home Marker",
+          "scan_interval": "Update Interval (minutes)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RainViewer Radar Camera Options",
+        "description": "Adjust the radar map center, marker position, map style, and update interval.",
+        "data": {
+          "name": "Name",
+          "use_ha_location": "Use Home Assistant Home Location",
+          "center_lat": "Center Latitude",
+          "center_lon": "Center Longitude",
+          "marker_lat": "Marker Latitude",
+          "marker_lon": "Marker Longitude",
+          "zoom": "Zoom Level (4–7)",
+          "map_style": "Map Style",
+          "show_marker": "Show Home Marker",
+          "scan_interval": "Update Interval (minutes)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "map_style": {
+      "options": {
+        "satellite": "Satellite (Esri World Imagery)",
+        "osm": "OpenStreetMap (OSM)",
+        "topo": "Topographic (Esri World Topo)"
+      }
+    }
+  }
+}
