@@ -14,6 +14,7 @@
           "zoom": "Zoom Level (4–7)",
           "map_style": "Map Style",
           "show_marker": "Show Home Marker",
+          "show_timestamp": "Show Timestamp",
           "scan_interval": "Update Interval (minutes)"
         }
       }
@@ -34,6 +35,7 @@
           "zoom": "Zoom Level (4–7)",
           "map_style": "Map Style",
           "show_marker": "Show Home Marker",
+          "show_timestamp": "Show Timestamp",
           "scan_interval": "Update Interval (minutes)"
         }
       }

@@ -13,6 +13,7 @@ ZOOM = 7
 MAP_STYLE = "satellite"
 SCAN_INTERVAL = 5
 SHOW_MARKER = True
+SHOW_TIMESTAMP = True
 USE_HA_LOCATION = True
 
 CONF_USE_HA_LOCATION = "use_ha_location"
@@ -23,6 +24,7 @@ CONF_MARKER_LON = "marker_lon"
 CONF_ZOOM = "zoom"
 CONF_MAP_STYLE = "map_style"
 CONF_SHOW_MARKER = "show_marker"
+CONF_SHOW_TIMESTAMP = "show_timestamp"
 CONF_SCAN_INTERVAL = "scan_interval"
 
 BASEMAP_URLS: dict[str, str] = {

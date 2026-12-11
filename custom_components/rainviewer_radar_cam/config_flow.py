@@ -35,6 +35,7 @@ from .const import (
     CONF_MARKER_LON,
     CONF_SCAN_INTERVAL,
     CONF_SHOW_MARKER,
+    CONF_SHOW_TIMESTAMP,
     CONF_USE_HA_LOCATION,
     CONF_ZOOM,
     DEFAULT_NAME,
@@ -44,6 +45,7 @@ from .const import (
     MARKER_LON,
     SCAN_INTERVAL,
     SHOW_MARKER,
+    SHOW_TIMESTAMP,
     USE_HA_LOCATION,
     ZOOM,
 )
@@ -129,6 +131,10 @@ def _build_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_SHOW_MARKER,
                 default=defaults.get(CONF_SHOW_MARKER, SHOW_MARKER),
+            ): BooleanSelector(),
+            vol.Required(
+                CONF_SHOW_TIMESTAMP,
+                default=defaults.get(CONF_SHOW_TIMESTAMP, SHOW_TIMESTAMP),
             ): BooleanSelector(),
             vol.Required(
                 CONF_SCAN_INTERVAL,

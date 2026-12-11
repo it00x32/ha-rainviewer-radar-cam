@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from aiohttp import ClientError, ClientTimeout
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -29,6 +29,7 @@ from .const import (
     CONF_MARKER_LON,
     CONF_SCAN_INTERVAL,
     CONF_SHOW_MARKER,
+    CONF_SHOW_TIMESTAMP,
     CONF_USE_HA_LOCATION,
     CONF_ZOOM,
     DOMAIN,
@@ -42,6 +43,7 @@ from .const import (
     RAINVIEWER_TILE_PATH,
     SCAN_INTERVAL as DEFAULT_SCAN_INTERVAL,
     SHOW_MARKER,
+    SHOW_TIMESTAMP,
     TILE_RADIUS,
     TILE_SIZE,
     USE_HA_LOCATION,
@@ -86,6 +88,9 @@ class RainViewerRadarCoordinator(DataUpdateCoordinator[bytes | None]):
         self._zoom = int(config.get(CONF_ZOOM, ZOOM))
         self._map_style = str(config.get(CONF_MAP_STYLE, MAP_STYLE))
         self._show_marker = bool(config.get(CONF_SHOW_MARKER, SHOW_MARKER))
+        self._show_timestamp = bool(
+            config.get(CONF_SHOW_TIMESTAMP, SHOW_TIMESTAMP)
+        )
         self._scan_interval = int(
             config.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
         )
@@ -272,13 +277,36 @@ class RainViewerRadarCoordinator(DataUpdateCoordinator[bytes | None]):
             if 0 <= px < basemap.width and 0 <= py < basemap.height:
                 marker_px = (px, py)
 
+        frame_labels: list[str] | None = None
+        if self._show_timestamp:
+            updated_local = dt_util.as_local(dt_util.utcnow()).strftime("%H:%M")
+            frame_labels = []
+            for frame in past_frames:
+                ts = frame.get("time")
+                if isinstance(ts, (int, float)):
+                    frame_local = dt_util.as_local(
+                        dt_util.utc_from_timestamp(ts)
+                    ).strftime("%H:%M")
+                    frame_labels.append(f"Radar {frame_local} · Stand {updated_local}")
+                else:
+                    frame_labels.append(f"Stand {updated_local}")
+
         return await self.hass.async_add_executor_job(
             self._build_gif,
             basemap,
             grid_coords,
             all_frame_blobs,
             marker_px,
+            frame_labels,
         )
+
+    @staticmethod
+    def _load_badge_font() -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+        """Load a readable font for the timestamp badge."""
+        try:
+            return ImageFont.load_default(size=18)
+        except TypeError:
+            return ImageFont.load_default()
 
     @staticmethod
     def _build_gif(
@@ -286,11 +314,13 @@ class RainViewerRadarCoordinator(DataUpdateCoordinator[bytes | None]):
         grid_coords: list[tuple[int, int, int, int]],
         all_frame_blobs: list[list[bytes | None]],
         marker_px: tuple[int, int] | None,
+        frame_labels: list[str] | None = None,
     ) -> bytes:
         """Composite radar overlays onto basemap and encode animated GIF."""
         frames: list[Image.Image] = []
+        font = RainViewerRadarCoordinator._load_badge_font() if frame_labels else None
 
-        for frame_blobs in all_frame_blobs:
+        for idx, frame_blobs in enumerate(all_frame_blobs):
             overlay = Image.new("RGBA", basemap.size, (0, 0, 0, 0))
             for (dx, dy, _, _), blob in zip(grid_coords, frame_blobs):
                 if not blob:
@@ -318,6 +348,33 @@ class RainViewerRadarCoordinator(DataUpdateCoordinator[bytes | None]):
                     (mx - inner_r, my - inner_r, mx + inner_r, my + inner_r),
                     fill=(229, 57, 53, 255),
                 )
+
+            if frame_labels and font is not None and idx < len(frame_labels):
+                label = frame_labels[idx]
+                badge_layer = Image.new("RGBA", composite.size, (0, 0, 0, 0))
+                badge_draw = ImageDraw.Draw(badge_layer)
+                bbox = badge_draw.textbbox((0, 0), label, font=font)
+                text_w = bbox[2] - bbox[0]
+                text_h = bbox[3] - bbox[1]
+                pad_x = 12
+                pad_y = 7
+                margin = 14
+                box_x0 = margin
+                box_y1 = composite.height - margin
+                box_y0 = box_y1 - text_h - pad_y * 2
+                box_x1 = box_x0 + text_w + pad_x * 2
+                badge_draw.rounded_rectangle(
+                    (box_x0, box_y0, box_x1, box_y1),
+                    radius=8,
+                    fill=(10, 15, 24, 185),
+                )
+                badge_draw.text(
+                    (box_x0 + pad_x - bbox[0], box_y0 + pad_y - bbox[1]),
+                    label,
+                    font=font,
+                    fill=(255, 255, 255, 255),
+                )
+                composite = Image.alpha_composite(composite, badge_layer)
 
             frames.append(
                 composite.convert("P", palette=Image.Palette.ADAPTIVE, colors=256)
